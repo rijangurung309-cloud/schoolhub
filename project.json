@@ -1,0 +1,25 @@
+{
+  "overview": "A complete school management system with role-based access for admins, teachers, students, and parents. Manage student records, track marks and attendance, view analytics dashboards, and generate AI-powered performance comments — all from a mobile-responsive interface.",
+  "features": [
+    "Role-based login (admin, teacher, student, parent) with protected views",
+    "Student records with add, edit, and delete",
+    "Marks entry with automatic grade calculation (A–F)",
+    "Attendance tracking with daily entry and percentage reporting",
+    "Analytics dashboard with bar, pie, and line charts",
+    "AI-generated student performance comments on demand",
+    "CSV export for student records, marks, and attendance reports",
+    "Mobile-responsive sidebar navigation with hamburger menu"
+  ],
+  "category": "productivity",
+  "tags": [
+    "school",
+    "education",
+    "student-management",
+    "attendance",
+    "grades",
+    "analytics",
+    "role-based-access",
+    "dashboard"
+  ],
+  "last_updated": "2026-04-21T12:23:27.174Z"
+}

@@ -1,0 +1,157 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   name: text;
+   role: SchoolRole;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type StudentId = nat;
+type Student = 
+ record {
+   className: text;
+   createdAt: Timestamp;
+   email: text;
+   enrollmentStatus: EnrollmentStatus;
+   id: StudentId;
+   name: text;
+   rollNumber: text;
+   section: text;
+ };
+type SchoolRole = 
+ variant {
+   admin;
+   parent;
+   student;
+   teacher;
+ };
+type MarkId = nat;
+type Mark = 
+ record {
+   dateRecorded: Timestamp;
+   grade: Grade;
+   id: MarkId;
+   marks: nat;
+   recordedBy: UserId;
+   studentId: StudentId;
+   subject: text;
+   totalMarks: nat;
+ };
+type Grade = 
+ variant {
+   A;
+   B;
+   C;
+   D;
+   F;
+ };
+type EnrollmentStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type CommentId = nat;
+type AttendanceSummary = 
+ record {
+   absentDays: nat;
+   leaveDays: nat;
+   presentDays: nat;
+   presentPercent: nat;
+   totalDays: nat;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   leave;
+   present;
+ };
+type AttendanceRecord = 
+ record {
+   date: Timestamp;
+   id: AttendanceId;
+   markedBy: UserId;
+   status: AttendanceStatus;
+   studentId: StudentId;
+ };
+type AttendanceId = nat;
+type AIComment = 
+ record {
+   comment: text;
+   generatedAt: Timestamp;
+   id: CommentId;
+   studentId: StudentId;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addMark: (studentId: StudentId, subject: text, marks: nat, totalMarks:
+   nat) -> (Mark);
+  addStudent: (name: text, rollNumber: text, email: text, className: 
+   text, section: text) -> (Student);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteMark: (id: MarkId) -> (bool);
+  deleteStudent: (id: StudentId) -> (bool);
+  filterStudents: (className: opt text, section: opt text) ->
+   (vec Student) query;
+  generateAIComment: (studentId: StudentId) -> (AIComment);
+  getAttendanceByStudent: (studentId: StudentId) ->
+   (vec AttendanceRecord) query;
+  getAttendanceSummary: (studentId: StudentId) -> (AttendanceSummary) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getLatestAIComment: (studentId: StudentId) -> (opt AIComment) query;
+  getStudent: (id: StudentId) -> (opt Student) query;
+  getStudentStats: () ->
+   (record {
+      averageAttendance: nat;
+      averageMarks: nat;
+      totalClasses: nat;
+      totalStudents: nat;
+    }) query;
+  getUserProfile: (user: UserId) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listMarksByStudent: (studentId: StudentId) -> (vec Mark) query;
+  listStudents: () -> (vec Student) query;
+  listStudentsWithSummary: () ->
+   (vec
+     record {
+       attendanceSummary: AttendanceSummary;
+       latestGrade: opt Grade;
+       student: Student;
+     }) query;
+  markAttendance: (studentId: StudentId, date: Timestamp, status:
+   AttendanceStatus) -> (AttendanceRecord);
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateMark: (id: MarkId, subject: text, marks: nat, totalMarks: nat) ->
+   (bool);
+  updateStudent: (id: StudentId, name: text, rollNumber: text, email: 
+   text, className: text, section: text, enrollmentStatus:
+   EnrollmentStatus) -> (bool);
+}

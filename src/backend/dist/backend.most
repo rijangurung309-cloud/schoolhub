@@ -1,0 +1,99 @@
+// Version: 1.0.0
+type AIComment__212344902 =
+  {
+    comment : Text;
+    generatedAt : Timestamp__301639476;
+    id : CommentId__821569710;
+    studentId : StudentId__585118929
+  };
+type AttendanceId__91187254 = Nat;
+type AttendanceRecord__699091857 =
+  {
+    date : Timestamp__301639476;
+    id : AttendanceId__91187254;
+    markedBy : UserId__158757552;
+    status : AttendanceStatus__1021638340;
+    studentId : StudentId__585118929
+  };
+type AttendanceStatus__1021638340 = {#absent; #leave; #present};
+type CommentId__821569710 = Nat;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EnrollmentStatus__50183026 = {#active; #inactive};
+type Grade__655403553 = {#A; #B; #C; #D; #F};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MarkId__454837853 = Nat;
+type Mark__983855505 =
+  {
+    dateRecorded : Timestamp__301639476;
+    grade : Grade__655403553;
+    id : MarkId__454837853;
+    marks : Nat;
+    recordedBy : UserId__158757552;
+    studentId : StudentId__585118929;
+    subject : Text;
+    totalMarks : Nat
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type SchoolRole__401365638 = {#admin; #parent; #student; #teacher};
+type StudentId__585118929 = Nat;
+type Student__26715999 =
+  {
+    className : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    enrollmentStatus : EnrollmentStatus__50183026;
+    id : StudentId__585118929;
+    name : Text;
+    rollNumber : Text;
+    section : Text
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__190304746 = {name : Text; role : SchoolRole__401365638};
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable attendanceMap :
+    {
+      var root : Node__46230540<Nat, AttendanceRecord__699091857>;
+      var size : Nat__490723111
+    };
+  stable commentMap :
+    {
+      var root : Node__46230540<Nat, AIComment__212344902>;
+      var size : Nat__490723111
+    };
+  stable markMap :
+    {
+      var root : Node__46230540<Nat, Mark__983855505>;
+      var size : Nat__490723111
+    };
+  stable nextAttendanceId : {var value : Nat};
+  stable nextCommentId : {var value : Nat};
+  stable nextMarkId : {var value : Nat};
+  stable nextStudentId : {var value : Nat};
+  stable students :
+    {
+      var root : Node__46230540<Nat, Student__26715999>;
+      var size : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__190304746>;
+      var size : Nat__490723111
+    }
+};
